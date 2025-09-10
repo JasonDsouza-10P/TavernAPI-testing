@@ -12,7 +12,9 @@ pipeline {
             steps {
                 script {
                     // Install Tavern and other necessary dependencies
-                    sh 'pip install -r requirements.txt'  // If you have a `requirements.txt`, otherwise use `pip install tavern`
+                    bat 'pip install -r requirements.txt'  // Use `bat` for Windows systems
+                    // OR use PowerShell
+                    // powershell 'pip install -r requirements.txt'
                 }
             }
         }
@@ -21,7 +23,9 @@ pipeline {
             steps {
                 script {
                     // Run Tavern tests using the `auth.tavern.yaml` file
-                    sh 'tavern-ci auth.tavern.yaml'
+                    bat 'tavern-ci auth.tavern.yaml'  // Use `bat` for Windows systems
+                    // OR use PowerShell
+                    // powershell 'tavern-ci auth.tavern.yaml'
                 }
             }
         }
