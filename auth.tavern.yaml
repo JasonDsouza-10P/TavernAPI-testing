@@ -1,0 +1,69 @@
+test_name: Restful_Booker
+
+stages:
+  - name: get token
+    request:
+      url: https://restful-booker.herokuapp.com/auth
+      method: POST
+      headers:
+        Content-Type: application/json
+      json:
+        username: admin
+        password: password123
+    response:
+      status_code: 200
+      json:
+        token: !anystr
+      save:
+        token: token
+
+  - name: create booking
+    request:
+      url: https://restful-booker.herokuapp.com/booking
+      method: POST
+      headers:
+        Content-Type: application/json
+       # Accept: application/json
+      json:
+        firstname: Razaq
+        lastname: Ali
+        totalprice: 150
+        depositpaid: true
+        bookingdates:
+          checkin: "2025-09-01"
+          checkout: "2025-09-10"
+        additionalneeds: Breakfast
+    response:
+      status_code: 200
+      json:
+        bookingid: !anyint
+        booking:
+          firstname: Razaq
+          lastname: Ali
+          totalprice: 150
+          depositpaid: true
+          bookingdates:
+            checkin: "2025-09-01"
+            checkout: "2025-09-10"
+          additionalneeds: Breakfast
+      save:
+        json:
+          bookingid: created_bookingid
+
+  - name: get booking ids by firstname and lastname
+    request:
+      url: https://restful-booker.herokuapp.com/booking
+      method: GET
+      headers:
+        Accept: application/json
+      params:
+        firstname: Razaq
+        lastname: Ali
+    response:
+      status_code: 200
+      json:
+        - bookingid: !anyint
+      save:
+        json[0]:
+          bookingid: lookup_bookingid
+
