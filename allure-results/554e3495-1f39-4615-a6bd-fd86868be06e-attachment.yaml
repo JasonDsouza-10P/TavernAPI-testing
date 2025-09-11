@@ -1,0 +1,15 @@
+- name: get token
+  request:
+    url: https://restful-booker.herokuapp.com/auth
+    method: POST
+    headers:
+      Content-Type: application/json
+    json:
+      username: admin
+      password: password123
+  response:
+    status_code: 200
+    json:
+      token: !anystr
+    save:
+      token: token

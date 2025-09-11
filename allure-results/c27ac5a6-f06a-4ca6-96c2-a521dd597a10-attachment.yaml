@@ -1,0 +1,16 @@
+- name: get booking ids by firstname and lastname
+  request:
+    url: https://restful-booker.herokuapp.com/booking
+    method: GET
+    headers:
+      Accept: application/json
+    params:
+      firstname: Razaq
+      lastname: Ali
+  response:
+    status_code: 200
+    json:
+      - bookingid: !anyint
+    save:
+      json[0]:
+        bookingid: lookup_bookingid

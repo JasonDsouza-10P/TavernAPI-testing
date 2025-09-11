@@ -1,0 +1,32 @@
+- name: create booking
+  request:
+    url: https://restful-booker.herokuapp.com/booking
+    method: POST
+    headers:
+      Content-Type: application/json
+
+    json:
+      firstname: Razaq
+      lastname: Ali
+      totalprice: 150
+      depositpaid: true
+      bookingdates:
+        checkin: "2025-09-01"
+        checkout: "2025-09-10"
+      additionalneeds: Breakfast
+  response:
+    status_code: 200
+    json:
+      bookingid: !anyint
+      booking:
+        firstname: Razaq
+        lastname: Ali
+        totalprice: 150
+        depositpaid: true
+        bookingdates:
+          checkin: "2025-09-01"
+          checkout: "2025-09-10"
+        additionalneeds: Breakfast
+    save:
+      json:
+        bookingid: created_bookingid

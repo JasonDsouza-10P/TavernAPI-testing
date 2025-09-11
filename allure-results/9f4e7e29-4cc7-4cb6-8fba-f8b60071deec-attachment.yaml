@@ -1,0 +1,8 @@
+allow_redirects: false
+headers:
+  Accept: application/json
+method: GET
+params:
+  firstname: Razaq
+  lastname: Ali
+url: https://restful-booker.herokuapp.com/booking

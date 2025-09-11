@@ -1,0 +1,8 @@
+allow_redirects: false
+headers:
+  Content-Type: application/json
+json:
+  password: password123
+  username: admin
+method: POST
+url: https://restful-booker.herokuapp.com/auth

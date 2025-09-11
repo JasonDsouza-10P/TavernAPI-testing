@@ -1,0 +1,14 @@
+allow_redirects: false
+headers:
+  Content-Type: application/json
+json:
+  additionalneeds: Breakfast
+  bookingdates:
+    checkin: '2025-09-01'
+    checkout: '2025-09-10'
+  depositpaid: true
+  firstname: Razaq
+  lastname: Ali
+  totalprice: 150
+method: POST
+url: https://restful-booker.herokuapp.com/booking
