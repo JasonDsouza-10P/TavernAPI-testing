@@ -1,58 +1,46 @@
 pipeline {
     agent any
-
+ 
     environment {
-        VENV = 'venv'  // Define the virtual environment name (this will be the folder name)
+        // Optional: Path to Python if needed
+        PYTHON_HOME = "C:\\Python39"  // change if different
+        PATH = "${env.PYTHON_HOME};${env.PATH}"
     }
-
+ 
     stages {
         stage('Checkout') {
             steps {
-                checkout scm  // Pulls the latest code from the GitHub repository
+                // Checkout your Git repo
+                checkout scm
             }
         }
-
-        stage('Set Up Python Environment') {
+ 
+        stage('Setup Python & Tavern') {
             steps {
-                script {
-                    // Create a virtual environment in the 'venv' directory
-                    bat 'python -m venv %VENV%'  // Use the %VENV% variable here for Windows path
-                    // Ensure pip is up-to-date
-                    bat '%VENV%\\Scripts\\pip install --upgrade pip'  // Use Windows path separator '\\'
-                }
+                // Install dependencies (Tavern, pytest, etc.)
+                bat 'pip install --upgrade pip'
+                bat 'pip install -r requirements.txt || pip install tavern pytest'
             }
         }
-
-        stage('Install Dependencies') {
-            steps {
-                script {
-                    // Install dependencies from requirements.txt
-                    bat '%VENV%\\Scripts\\pip install -r requirements.txt'  // Use the virtual environment's pip
-                }
-            }
-        }
-
+ 
         stage('Run Tavern Tests') {
             steps {
-                script {
-                    // Run Tavern tests using the 'auth.tavern.yaml' file
-                    bat '%VENV%\\Scripts\\python -m tavern.cli auth.tavern.yaml'  // Use the virtual environment's Python
-                }
+                // Run all Tavern test files in your 'tests' folder
+                bat 'pytest tests/ --tb=short -q'
             }
         }
     }
-
+ 
     post {
         always {
-            echo 'Cleaning up after tests...'
-            // Clean up by removing the virtual environment
-            bat 'rmdir /S /Q %VENV%'  // Use Windows command to remove the virtual environment folder
+            // Archive test results
+            junit 'tests/**/*.xml' // If Tavern outputs JUnit XML
         }
         success {
-            echo 'Tests completed successfully!'
+            echo 'CI/CD pipeline ran successfully!'
         }
         failure {
-            echo 'Tests failed!'
+            echo 'Pipeline failed. Check logs!'
         }
     }
 }
