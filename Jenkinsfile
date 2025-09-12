@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        // Define the Python virtual environment directory
+        VENV = 'venv'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -8,13 +13,23 @@ pipeline {
             }
         }
 
+        stage('Set Up Python Environment') {
+            steps {
+                script {
+                    // Create a virtual environment for isolated dependencies
+                    bat 'python -m venv $VENV'
+                }
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 script {
-                    // Install Tavern and other necessary dependencies
-                    bat 'pip install -r requirements.txt'  // Use `bat` for Windows systems
-                    // OR use PowerShell
-                    // powershell 'pip install -r requirements.txt'
+                    // Install dependencies inside the virtual environment
+                    bat """
+                    $VENV\\Scripts\\pip install --upgrade pip
+                    $VENV\\Scripts\\pip install -r requirements.txt
+                    """
                 }
             }
         }
@@ -23,9 +38,9 @@ pipeline {
             steps {
                 script {
                     // Run Tavern tests using the `auth.tavern.yaml` file
-                    bat 'tavern-ci auth.tavern.yaml'  // Use `bat` for Windows systems
-                    // OR use PowerShell
-                    // powershell 'tavern-ci auth.tavern.yaml'
+                    bat """
+                    $VENV\\Scripts\\python -m tavern.cli auth.tavern.yaml
+                    """
                 }
             }
         }
@@ -33,7 +48,10 @@ pipeline {
 
     post {
         always {
-            echo 'Cleaning up after tests...'
+            // Clean up after tests, removing the virtual environment
+            script {
+                bat 'rmdir /S /Q $VENV'
+            }
         }
         success {
             echo 'Tests completed successfully!'
