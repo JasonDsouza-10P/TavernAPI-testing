@@ -3,6 +3,6 @@ headers:
   Accept: application/json
 method: GET
 params:
-  firstname: Razaq
+  firstname: Hassan
   lastname: Ali
 url: https://restful-booker.herokuapp.com/booking

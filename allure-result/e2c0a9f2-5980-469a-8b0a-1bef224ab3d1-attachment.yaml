@@ -7,7 +7,7 @@ json:
     checkin: '2025-09-01'
     checkout: '2025-09-10'
   depositpaid: true
-  firstname: Razaq
+  firstname: Hassan
   lastname: Ali
   totalprice: 150
 method: POST

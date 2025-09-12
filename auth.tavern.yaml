@@ -25,7 +25,7 @@ stages:
         Content-Type: application/json
        # Accept: application/json
       json:
-        firstname: Razaq
+        firstname: Hassan
         lastname: Ali
         totalprice: 150
         depositpaid: true
@@ -38,7 +38,7 @@ stages:
       json:
         bookingid: !anyint
         booking:
-          firstname: Razaq
+          firstname: Hassan
           lastname: Ali
           totalprice: 150
           depositpaid: true
@@ -57,7 +57,7 @@ stages:
       headers:
         Accept: application/json
       params:
-        firstname: Razaq
+        firstname: Hassan
         lastname: Ali
     response:
       status_code: 200

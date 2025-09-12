@@ -6,7 +6,7 @@
       Content-Type: application/json
 
     json:
-      firstname: Razaq
+      firstname: Hassan
       lastname: Ali
       totalprice: 150
       depositpaid: true
@@ -19,7 +19,7 @@
     json:
       bookingid: !anyint
       booking:
-        firstname: Razaq
+        firstname: Hassan
         lastname: Ali
         totalprice: 150
         depositpaid: true

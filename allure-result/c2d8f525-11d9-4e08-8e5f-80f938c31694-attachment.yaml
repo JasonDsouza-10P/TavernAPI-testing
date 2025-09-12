@@ -1,0 +1,15 @@
+body:
+  token: cf1639657aec9ca
+headers:
+  Content-Length: '27'
+  Content-Type: application/json; charset=utf-8
+  Date: Fri, 12 Sep 2025 09:21:16 GMT
+  Etag: W/"1b-phpE1+5udgWgU4Qn8eYc8kWmChI"
+  Nel: '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+  Report-To: '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=MMTljNCOapwpcXUl7a367qNzqBdeAK1V323U4%2FGSCJE%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1757668876"}],"max_age":3600}'
+  Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=MMTljNCOapwpcXUl7a367qNzqBdeAK1V323U4%2FGSCJE%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1757668876"
+  Server: Heroku
+  Via: 1.1 heroku-router
+  X-Powered-By: Express
+redirect_query_params: {}
+status_code: 200

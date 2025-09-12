@@ -5,7 +5,7 @@
     headers:
       Accept: application/json
     params:
-      firstname: Razaq
+      firstname: Hassan
       lastname: Ali
   response:
     status_code: 200
