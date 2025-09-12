@@ -2,8 +2,7 @@ pipeline {
     agent any
 
     environment {
-        // Define the Python virtual environment directory
-        VENV = 'venv'
+        VENV = 'venv'  // Define the virtual environment path
     }
 
     stages {
@@ -16,8 +15,10 @@ pipeline {
         stage('Set Up Python Environment') {
             steps {
                 script {
-                    // Create a virtual environment for isolated dependencies
-                    bat 'python -m venv $VENV'
+                    // Create a virtual environment in the 'venv' directory
+                    bat 'python -m venv %VENV%'
+                    // Ensure pip is up-to-date
+                    bat '%VENV%\\Scripts\\pip install --upgrade pip'
                 }
             }
         }
@@ -25,11 +26,8 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 script {
-                    // Install dependencies inside the virtual environment
-                    bat """
-                    $VENV\\Scripts\\pip install --upgrade pip
-                    $VENV\\Scripts\\pip install -r requirements.txt
-                    """
+                    // Install dependencies from requirements.txt
+                    bat '%VENV%\\Scripts\\pip install -r requirements.txt'
                 }
             }
         }
@@ -37,10 +35,8 @@ pipeline {
         stage('Run Tavern Tests') {
             steps {
                 script {
-                    // Run Tavern tests using the `auth.tavern.yaml` file
-                    bat """
-                    $VENV\\Scripts\\python -m tavern.cli auth.tavern.yaml
-                    """
+                    // Run the Tavern tests using the 'auth.tavern.yaml' file
+                    bat '%VENV%\\Scripts\\python -m tavern.cli auth.tavern.yaml'
                 }
             }
         }
@@ -48,10 +44,9 @@ pipeline {
 
     post {
         always {
-            // Clean up after tests, removing the virtual environment
-            script {
-                bat 'rmdir /S /Q $VENV'
-            }
+            echo 'Cleaning up after tests...'
+            // Clean up by removing the virtual environment
+            bat 'rmdir /S /Q %VENV%'
         }
         success {
             echo 'Tests completed successfully!'
